@@ -43,34 +43,58 @@ A short video will be available once the project is complete
 
 ### Screenshots
 
-Main view -- temperature information, location, and weather card are dynamic, based on the user's location (detected from their IP address) and weather data from the Open Weather API. With no user logged in, items from all users are shown. The guest can click on cards to enlarge the image, but cannot like or un-like a card, and cannot delete an item.
+Main view -- temperature information, location, and weather card are dynamic, based on the user's location (detected from their IP address) and weather data from the Open Weather API
 
 <img width="50%" height="50%" src="./src/assets/readme/wtwMain.png" alt="Main Screen">
 
-Sign Up form -- implemented with /signup route and modal, all fields required with validation rules. There is an option to switch to the log in form if needed. Once a user creates and account, they are signed in on the main page, and the login token is saved in the local browser storage. If there is an email conflict at sign up, an error message is displayed for the user.
+#### Sign Up
 
-<img width="50%" height="50%" src="./src/assets/readme/wtwEmailConflict.png" alt="Sign Up Email Conflict>
+Sign up form for a new user
 
-<img width="50%" height="50%" src="./src/assets/readme/wtwSignUpErrors.png" alt="Sign Up Field Errors>
+<img width="50%" height="50%" src="./src/assets/readme/wtwSignUp.png" alt="Sign Up">
 
-<img width="50%" height="50%" src="./src/assets/readme/wtwSignUp.png" alt="Sign Up Fields">
+Sign up form validation -- each field shows an error and the Sign Up button is disabled until the form is valid
 
-Once signed in, the user can like or un-like items on this main page, and can see items from all users. If they created the item, they can delete it in card view, otherwise the delete option is not available.
+<img width="50%" height="50%" src="./src/assets/readme/wtwSignUpErrors.png" alt="Sign Up Errors">
+
+Sign up with an email that already has an account shows an error above the Sign Up button
+
+<img width="50%" height="50%" src="./src/assets/readme/wtwEmailConflict.png" alt="Email Conflict">
+
+After signing up, the user is logged in and the header shows their name and avatar
 
 <img width="50%" height="50%" src="./src/assets/readme/wtwSignUpComplete.png" alt="Sign Up Complete">
 
-<img width="50%" height="50%" src="./src/assets/readme/wtwProfileLikedItem.png" alt="Liked Item in Profile">
+#### Log In
 
-<img width="50%" height="50%" src="./src/assets/readme/wtwCanDelete.png" alt="Delete Card">
+Log in form validation -- field errors appear and the Log In button stays disabled until the form is valid
 
-<img width="50%" height="50%" src="./src/assets/readme/wtwNoDelete.png" alt="No Delete Option">
+<img width="50%" height="50%" src="./src/assets/readme/wtwSignInFieldErrors.png" alt="Log In Field Errors">
 
-Sign In form - If the user has an account, they can sign in using the /signin route. Fields are validated, and login failure leaves the form open for the person to try again.
+Log in with the wrong email or password shows an error above the Log In button
 
-<img width="50%" height="50%" src="./src/assets/readme/wtwSignInFieldErrors.png" alt="Sign In Field Errors">
+<img width="50%" height="50%" src="./src/assets/readme/wtwSignInFailed.png" alt="Log In Failed">
 
-Clicking on the user name in the header goes to a profile page. A logged in user can add new clothing items, and can like / unlike items they uploaded. The profile items pane only shows items created by the logged in user. These items can be deleted by clicking on the item, then clicking on the delete button, and confirming the deletion. There is also an option to change the Name and Avatar URL, as well as add new clothing items with field validation. The user can also log out from this screen, removing the token from the local storage and returning them to the home page.
+#### Clothing Items
+
+Form to add a new clothing item
 
 <img width="50%" height="50%" src="./src/assets/readme/wtwAdd.png" alt="New Item Add">
 
-<img width="50%" height="50%" src="./src/assets/readme/wtwAddErrors.png" alt="New Item Add Errors">
+Add item form validation -- the Add garment button stays disabled until the form is valid
+
+<img width="50%" height="50%" src="./src/assets/readme/wtwAddErrors.png" alt="Add Item Errors">
+
+Item preview for an item the user owns, with the option to delete it
+
+<img width="50%" height="50%" src="./src/assets/readme/wtwCanDelete.png" alt="Can Delete">
+
+Item preview for an item owned by another user -- no delete option
+
+<img width="50%" height="50%" src="./src/assets/readme/wtwNoDelete.png" alt="No Delete">
+
+#### Profile
+
+Profile page showing the user's own items, with a liked item marked by a filled heart
+
+<img width="50%" height="50%" src="./src/assets/readme/wtwProfileLikedItem.png" alt="Profile Liked Item">
