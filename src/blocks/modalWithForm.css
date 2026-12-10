@@ -75,6 +75,20 @@
   font-style: bold;
 }
 
+.modal__error {
+  margin-left: 4px;
+  font-weight: 400;
+  color: #ff4d00;
+}
+
+.modal__form-error {
+  margin: 24px 0 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #ff4d00;
+}
+
 .modal__legend {
   margin: 0;
   padding: 24px 0 12px 0;
@@ -150,7 +164,8 @@
 }
 
 .modal__submit-btn_disabled:hover {
-  opacity: 50%;
+  opacity: 30%;
+  cursor: default;
 }
 
 .modal__optional-btn {

@@ -1,9 +1,6 @@
+import { useState } from "react";
 import useForm from "../hooks/useForm.js";
 import ModalWithForm from "./ModalWithForm";
-import { authorize } from "../utils/auth.js";
-import CurrentUserContext from "../contexts/CurrentUserContext.jsx";
-import { useContext } from "react";
-// import { useNavigate } from "react-router-dom";
 
 export default function LoginModal({
   closeActiveModal,
@@ -11,9 +8,14 @@ export default function LoginModal({
   handleLogin,
 }) {
   const defaultValues = { email: "", password: "" };
-  const { values, handleChange, handleReset } = useForm(defaultValues);
-  // const navigate = useNavigate();
-  const { isLoggedIn, setLoggedInStatus } = useContext(CurrentUserContext);
+  const { values, errors, handleChange, handleReset, isValid } =
+    useForm(defaultValues);
+  const [loginError, setLoginError] = useState("");
+
+  const handleInputChange = (evt) => {
+    setLoginError("");
+    handleChange(evt);
+  };
 
   const handleFormSubmit = (evt) => {
     evt.preventDefault();
@@ -22,11 +24,14 @@ export default function LoginModal({
       return;
     }
     handleLogin(values)
-      .then((res) => {
+      .then(() => {
         handleReset(defaultValues);
         closeActiveModal();
       })
-      .catch(console.error());
+      .catch((err) => {
+        console.error("Login failed: ", err);
+        setLoginError("Email or password incorrect");
+      });
   };
 
   const handleOptionalButton = (evt) => {
@@ -44,31 +49,37 @@ export default function LoginModal({
       title="Log In"
       name="login"
       handleFormSubmit={handleFormSubmit}
+      isValid={isValid}
+      formError={loginError}
       handleOptionalButton={handleOptionalButton}
     >
       <label htmlFor="email-input" className="modal__label">
         Email*
+        <span className="modal__error">{errors.email}</span>
       </label>
       <input
         type="email"
         className="modal__input"
         id="email-input"
         name="email"
+        required
         placeholder="Email"
         value={values.email}
-        onChange={handleChange}
+        onChange={handleInputChange}
       />
       <label htmlFor="password-input" className="modal__label">
         Password*
+        <span className="modal__error">{errors.password}</span>
       </label>
       <input
         type="password"
         className="modal__input"
         id="password-input"
         name="password"
+        required
         placeholder="Password"
         value={values.password}
-        onChange={handleChange}
+        onChange={handleInputChange}
       />
     </ModalWithForm>
   );

@@ -41,4 +41,19 @@ function removeCardLike(_id, token) {
   }).then(checkRes);
 }
 
-export { getItems, postItem, deleteItem, addCardLike, removeCardLike };
+function updateUserProfile({ name, avatar }, token) {
+  return fetch(`${baseUrl}/users/me`, {
+    method: "PATCH",
+    headers: { ...baseHeaders, Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ name, avatar }),
+  }).then(checkRes);
+}
+
+export {
+  getItems,
+  postItem,
+  deleteItem,
+  addCardLike,
+  removeCardLike,
+  updateUserProfile,
+};

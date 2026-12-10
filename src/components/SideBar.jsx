@@ -3,7 +3,7 @@ import "../blocks/sideBar.css";
 import CurrentUserContext from "../contexts/CurrentUserContext.jsx";
 import { useContext } from "react";
 
-export default function SideBar({ onLogoutClick }) {
+export default function SideBar({ onLogoutClick, onEditProfileClick }) {
   const { userData } = useContext(CurrentUserContext);
   const initial = userData.name ? userData.name.charAt(0).toUpperCase() : "";
   return (
@@ -23,7 +23,10 @@ export default function SideBar({ onLogoutClick }) {
 
         <div className="sidebar__profile_user-name">{userData.name}</div>
       </div>
-      <button className="sidebar__btn sidebar__btn-change">
+      <button
+        className="sidebar__btn sidebar__btn-change"
+        onClick={onEditProfileClick}
+      >
         Change profile data
       </button>
       <button

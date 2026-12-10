@@ -5,7 +5,8 @@ import { checkRes } from "../utils/functions.js";
 
 export default function AddItemModal({ closeActiveModal, onAddGarment }) {
   const defaultValues = { name: "", imageUrl: "", weather: "" };
-  const { values, handleChange, handleReset } = useForm(defaultValues);
+  const { values, errors, handleChange, handleReset, isValid } =
+    useForm(defaultValues);
 
   const handleFormSubmit = (evt) => {
     const token = localStorage.getItem("jwt");
@@ -42,15 +43,20 @@ export default function AddItemModal({ closeActiveModal, onAddGarment }) {
       title="New garment"
       name="newgarment"
       handleFormSubmit={handleFormSubmit}
+      isValid={isValid}
     >
       <label htmlFor="name-input" className="modal__label">
         Name
+        <span className="modal__error">{errors.name}</span>
       </label>
       <input
         type="text"
         className="modal__input"
         id="name-input"
         name="name"
+        required
+        minLength="2"
+        maxLength="30"
         placeholder="Name"
         value={values.name}
         onChange={handleChange}
@@ -58,11 +64,13 @@ export default function AddItemModal({ closeActiveModal, onAddGarment }) {
 
       <label htmlFor="imageURL" className="modal__label">
         Image
+        <span className="modal__error">{errors.imageUrl}</span>
       </label>
       <input
         type="url"
         className="modal__input"
         name="imageUrl"
+        required
         id="imageURL"
         placeholder="Image URL"
         value={values.imageUrl}
@@ -70,7 +78,10 @@ export default function AddItemModal({ closeActiveModal, onAddGarment }) {
       />
 
       <fieldset className="modal__fieldset modal__fieldset_type-radio-buttons">
-        <legend className="modal__legend">Select the weather type:</legend>
+        <legend className="modal__legend">
+          Select the weather type:
+          <span className="modal__error">{errors.weather}</span>
+        </legend>
         <div className="modal__fieldset-wrapper">
           <input
             type="radio"
@@ -78,6 +89,7 @@ export default function AddItemModal({ closeActiveModal, onAddGarment }) {
             value="hot"
             id="hot"
             name="weather"
+            required
             checked={values.weather === "hot"}
             onChange={handleChange}
           />
@@ -95,6 +107,7 @@ export default function AddItemModal({ closeActiveModal, onAddGarment }) {
             value="warm"
             id="warm"
             name="weather"
+            required
             checked={values.weather === "warm"}
             onChange={handleChange}
           />
@@ -112,6 +125,7 @@ export default function AddItemModal({ closeActiveModal, onAddGarment }) {
             value="cold"
             id="cold"
             name="weather"
+            required
             checked={values.weather === "cold"}
             onChange={handleChange}
           />

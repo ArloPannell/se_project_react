@@ -14,6 +14,7 @@ import {
   deleteItem,
   addCardLike,
   removeCardLike,
+  updateUserProfile,
 } from "../utils/api.js";
 import {
   defaultClothingItems as itemDefaults,
@@ -30,6 +31,7 @@ import ItemModal from "./ItemModal";
 import DeleteItemWarning from "./DeleteItemWarning";
 import RegisterModal from "./RegisterModal.jsx";
 import LoginModal from "./LoginModal.jsx";
+import EditProfileModal from "./EditProfileModal.jsx";
 import CurrentUserContext from "../contexts/CurrentUserContext.jsx";
 import ActiveModalContext from "../contexts/ActiveModalContext.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
@@ -98,18 +100,19 @@ function App() {
     );
   };
 
+  // Errors are passed on to the caller (LoginModal / RegisterModal)
+  // so the modal can stay open and show a message.
   const handleLogin = (frmData) => {
-    return authorize(frmData)
-      .then((data) => {
-        if (data.token) {
-          token.setToken(data.token);
-          return validate(data.token).then((user) => {
-            setUserData(user);
-            setIsLoggedIn(true);
-          });
-        }
-      })
-      .catch(console.error);
+    return authorize(frmData).then((data) => {
+      if (!data.token) {
+        return Promise.reject("No token received");
+      }
+      token.setToken(data.token);
+      return validate(data.token).then((user) => {
+        setUserData(user);
+        setIsLoggedIn(true);
+      });
+    });
   };
 
   const handleLogout = () => {
@@ -159,6 +162,14 @@ function App() {
       .catch((err) => {
         console.error("Failed to post new garment: ", err);
       });
+  };
+
+  const handleEditProfileClick = () => setActiveModal("edit-profile");
+
+  const handleUpdateUser = (data) => {
+    return updateUserProfile(data, token.getToken()).then((user) => {
+      setUserData(user);
+    });
   };
 
   const handleCardLike = ({ _id, isLiked }) => {
@@ -246,6 +257,7 @@ function App() {
                         onCardLike={handleCardLike}
                         onAddClick={handleAddGarment}
                         onLogoutClick={handleLogout}
+                        onEditProfileClick={handleEditProfileClick}
                       />
                     </ProtectedRoute>
                   }
@@ -265,6 +277,12 @@ function App() {
                 closeActiveModal={closeActiveModal}
                 handleSignupClick={handleSignupClick}
                 handleLogin={handleLogin}
+              />
+            )}
+            {activeModal === "edit-profile" && (
+              <EditProfileModal
+                closeActiveModal={closeActiveModal}
+                onUpdateUser={handleUpdateUser}
               />
             )}
             {activeModal === "add" && (

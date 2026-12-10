@@ -8,7 +8,8 @@ export default function RegisterModal({
   handleRegistration,
 }) {
   const defaultValues = { name: "", avatar: "", email: "", password: "" };
-  const { values, handleChange, handleReset } = useForm(defaultValues);
+  const { values, errors, handleChange, handleReset, isValid } =
+    useForm(defaultValues);
   const navigate = useNavigate();
 
   const handleFormSubmit = (evt) => {
@@ -37,52 +38,64 @@ export default function RegisterModal({
       title="Sign Up"
       name="register"
       handleFormSubmit={handleFormSubmit}
+      isValid={isValid}
       handleOptionalButton={handleOptionalButton}
     >
       <label htmlFor="email-input" className="modal__label">
         Email*
+        <span className="modal__error">{errors.email}</span>
       </label>
       <input
         type="email"
         className="modal__input"
         id="email-input"
         name="email"
+        required
         placeholder="Email"
         value={values.email}
         onChange={handleChange}
       />
       <label htmlFor="password-input" className="modal__label">
         Password*
+        <span className="modal__error">{errors.password}</span>
       </label>
       <input
         type="password"
         className="modal__input"
         id="password-input"
         name="password"
+        required
+        minLength="8"
         placeholder="Password"
         value={values.password}
         onChange={handleChange}
       />
       <label htmlFor="name-input" className="modal__label">
         Name*
+        <span className="modal__error">{errors.name}</span>
       </label>
       <input
         type="text"
         className="modal__input"
         id="name-input"
         name="name"
+        required
+        minLength="2"
+        maxLength="30"
         placeholder="Name"
         value={values.name}
         onChange={handleChange}
       />
       <label htmlFor="avatar-input" className="modal__label">
         Avatar URL*
+        <span className="modal__error">{errors.avatar}</span>
       </label>
       <input
         type="url"
         className="modal__input"
         id="avatar-input"
         name="avatar"
+        required
         placeholder="Avatar URL"
         value={values.avatar}
         onChange={handleChange}

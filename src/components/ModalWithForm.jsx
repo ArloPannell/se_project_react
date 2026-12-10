@@ -11,6 +11,8 @@ export default function ModalWithForm({
   name,
   handleFormSubmit,
   handleOptionalButton,
+  isValid = false,
+  formError = "",
 }) {
   useEffect(() => {
     const handleEscape = (event) => {
@@ -50,21 +52,27 @@ export default function ModalWithForm({
           ></button>
           <h2 className="modal__title">{title}</h2>
           {children}
+          {formError && <p className="modal__form-error">{formError}</p>}
           <div className="modal__buttonWrapper">
             <button
               type="submit"
-              className="modal__submit-btn modal__submit-btn_disabled"
+              className={`modal__submit-btn ${
+                isValid ? "" : "modal__submit-btn_disabled"
+              }`}
+              disabled={!isValid}
               aria-label="Submit Button"
             >
               {buttonText}
             </button>
-            <button
-              type="button"
-              className="modal__optional-btn"
-              onClick={handleOptionalButton}
-            >
-              {secondButtonText}
-            </button>
+            {secondButtonText && (
+              <button
+                type="button"
+                className="modal__optional-btn"
+                onClick={handleOptionalButton}
+              >
+                {secondButtonText}
+              </button>
+            )}
           </div>
         </form>
       </div>

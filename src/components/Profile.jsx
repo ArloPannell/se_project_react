@@ -8,10 +8,14 @@ export default function Profile({
   onCardLike,
   onAddClick,
   onLogoutClick,
+  onEditProfileClick,
 }) {
   return (
     <div className="profile">
-      <SideBar onLogoutClick={onLogoutClick} />
+      <SideBar
+        onLogoutClick={onLogoutClick}
+        onEditProfileClick={onEditProfileClick}
+      />
       <ClothesSection
         clothingItems={clothingItems}
         onCardClick={onCardClick}
