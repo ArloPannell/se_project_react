@@ -21,6 +21,8 @@ This is the final project for the Software Engineering boot camp, and will be th
 
 ### Methods / Tools
 
+- This is the Front end of the project, below is a link for the back end repository:
+  https://github.com/ArloPannell/se_project_express
 - The design requirements are in Figma--
   https://www.figma.com/design/F03bTb81Pw8IDPj5Y9rc5i/Sprint-10-Project--WTWR?node-id=311-433&p=f&t=WtyJpz0nQAKcgilk-0
 

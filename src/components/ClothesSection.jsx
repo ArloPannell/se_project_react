@@ -1,11 +1,16 @@
 import "../blocks/clothesSection.css";
 import ItemCard from "./ItemCard";
+import CurrentUserContext from "../contexts/CurrentUserContext";
+import { useContext } from "react";
 
 export default function ClothesSection({
   clothingItems,
   onCardClick,
+  onCardLike,
   onAddClick,
 }) {
+  const { isLoggedIn, userData } = useContext(CurrentUserContext);
+  const userItems = clothingItems.filter((item) => item.owner === userData._id);
   return (
     <div className="clothesSection">
       <div className="clothesSection__header">
@@ -19,9 +24,14 @@ export default function ClothesSection({
         </button>
       </div>
       <ul className="clothesSection__cards">
-        {clothingItems.map((item) => {
+        {userItems.map((item) => {
           return (
-            <ItemCard onCardClick={onCardClick} key={item._id} item={item} />
+            <ItemCard
+              onCardClick={onCardClick}
+              onCardLike={onCardLike}
+              key={item._id}
+              item={item}
+            />
           );
         })}
       </ul>

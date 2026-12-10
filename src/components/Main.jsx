@@ -3,9 +3,17 @@ import CurrentTemperatureUnitContext from "../contexts/CurrentTemperatureUnitCon
 import "../blocks/main.css";
 import ItemCard from "./ItemCard.jsx";
 import WeatherCard from "./WeatherCard.jsx";
+import CurrentUserContext from "../contexts/CurrentUserContext.jsx";
 
-export default function Main({ weatherData, onCardClick, clothingItems }) {
+export default function Main({
+  weatherData,
+  onCardClick,
+  onCardLike,
+  clothingItems,
+}) {
   const { currentTemperatureUnit } = useContext(CurrentTemperatureUnitContext);
+  const { isLoggedIn } = useContext(CurrentUserContext);
+
   return (
     <main>
       <WeatherCard weatherData={weatherData} />
@@ -26,6 +34,7 @@ export default function Main({ weatherData, onCardClick, clothingItems }) {
               return (
                 <ItemCard
                   onCardClick={onCardClick}
+                  onCardLike={onCardLike}
                   key={item._id}
                   item={item}
                 />

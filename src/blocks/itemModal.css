@@ -10,7 +10,12 @@
 }
 
 .modal__close-btn_type-preview-1 {
-  background-image: url("../assets/imgFormCloseWhite.svg");
+  background-image: url("../assets/imgFormCloseBlack.svg");
+  opacity: 30%;
+  background-size: cover;
+  border: 0;
+  background-color: transparent;
+  padding: 0;
 }
 
 .modal__preview-footer {
@@ -35,10 +40,6 @@
   font-weight: 700;
   font-style: bold;
   line-height: 24px;
-}
-
-.modal__close-btn_type-preview-1 {
-  opacity: 1;
 }
 
 .modal__preview_btn-wrapper {

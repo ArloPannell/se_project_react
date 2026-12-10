@@ -7,19 +7,38 @@ function getItems() {
   return fetch(`${baseUrl}/items`).then(checkRes);
 }
 
-function postItem(garmetData) {
+function postItem(token, garmetData) {
+  const newHeaders = { ...baseHeaders };
+  newHeaders.Authorization = `Bearer ${token}`;
   return fetch(`${baseUrl}/items`, {
     method: "POST",
-    headers: baseHeaders,
+    headers: newHeaders,
     body: JSON.stringify(garmetData),
   }).then(checkRes);
 }
 
 function deleteItem(_id) {
+  const token = localStorage.getItem("jwt");
+  const newHeaders = { ...baseHeaders };
+  newHeaders.Authorization = `Bearer ${token}`;
   return fetch(`${baseUrl}/items/${_id}`, {
     method: "DELETE",
-    headers: baseHeaders,
+    headers: newHeaders,
   }).then(checkRes);
 }
 
-export { getItems, postItem, deleteItem };
+function addCardLike(_id, token) {
+  return fetch(`${baseUrl}/items/${_id}/likes`, {
+    method: "PUT",
+    headers: { ...baseHeaders, Authorization: `Bearer ${token}` },
+  }).then(checkRes);
+}
+
+function removeCardLike(_id, token) {
+  return fetch(`${baseUrl}/items/${_id}/likes`, {
+    method: "DELETE",
+    headers: { ...baseHeaders, Authorization: `Bearer ${token}` },
+  }).then(checkRes);
+}
+
+export { getItems, postItem, deleteItem, addCardLike, removeCardLike };

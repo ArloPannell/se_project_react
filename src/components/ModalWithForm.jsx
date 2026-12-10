@@ -6,9 +6,11 @@ export default function ModalWithForm({
   children,
   closeActiveModal,
   buttonText,
+  secondButtonText,
   title,
   name,
   handleFormSubmit,
+  handleOptionalButton,
 }) {
   useEffect(() => {
     const handleEscape = (event) => {
@@ -48,13 +50,22 @@ export default function ModalWithForm({
           ></button>
           <h2 className="modal__title">{title}</h2>
           {children}
-          <button
-            type="submit"
-            className="modal__submit-btn modal__submit-btn_disabled"
-            aria-label="Save Button"
-          >
-            {buttonText}
-          </button>
+          <div className="modal__buttonWrapper">
+            <button
+              type="submit"
+              className="modal__submit-btn modal__submit-btn_disabled"
+              aria-label="Submit Button"
+            >
+              {buttonText}
+            </button>
+            <button
+              type="button"
+              className="modal__optional-btn"
+              onClick={handleOptionalButton}
+            >
+              {secondButtonText}
+            </button>
+          </div>
         </form>
       </div>
     </div>

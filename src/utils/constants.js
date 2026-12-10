@@ -1,3 +1,10 @@
+const ROUTES = {
+  home: "/",
+  signin: "/signin",
+  signup: "/signup",
+  profile: "/profile",
+};
+
 const wtwImages = [
   {
     name: "headerLogo",
@@ -238,4 +245,10 @@ const weatherIDMap = [
   { id: 804, type: "Cloudy" },
 ];
 
-export { wtwImages, defaultClothingItems, weatherIDMap, weatherDefaults };
+export {
+  wtwImages,
+  defaultClothingItems,
+  weatherIDMap,
+  weatherDefaults,
+  ROUTES,
+};

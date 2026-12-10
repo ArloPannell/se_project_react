@@ -28,13 +28,24 @@
   font-size: 20px;
   line-height: 24px;
 }
-
+.header__btn-login {
+  padding: 0 20px 7px 0;
+  border: 0px;
+  font-weight: 700;
+  font-style: bold;
+  font-size: 20px;
+  line-height: 24px;
+}
 .header__link {
   text-decoration: none;
   color: #000;
 }
 
-.header__btn-AddGarmet:hover {
+.header__btn-AddGarment:hover {
+  cursor: pointer;
+}
+
+.header__btn-login:hover {
   cursor: pointer;
 }
 
@@ -45,18 +56,46 @@
   align-items: end;
 }
 
-.header__username {
+.header__btn-username {
   margin: 0;
   padding: 0 12px 10px 0;
+  border: 0;
   font-weight: 700;
   font-style: bold;
   font-size: 20px;
   line-height: 20px;
 }
 
+.header__btn-signup {
+  margin: 0;
+  padding: 0 12px 10px 0;
+  border: 0;
+  font-weight: 700;
+  font-style: bold;
+  font-size: 20px;
+  line-height: 20px;
+}
+
+.header__btn-signup:hover {
+  cursor: pointer;
+}
+
 .header__avatar {
   height: 40px;
   width: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.header__avatar_placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.1);
+  color: #000;
+  font-size: 20px;
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
 .header__logo {

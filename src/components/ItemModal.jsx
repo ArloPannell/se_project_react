@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import "../blocks/itemModal.css";
+import CurrentUserContext from "../contexts/CurrentUserContext.jsx";
+import { useContext } from "react";
 
 export default function ItemModal({
   card,
@@ -7,6 +9,8 @@ export default function ItemModal({
   onDeleteClick,
   name,
 }) {
+  const { isLoggedIn, userData } = useContext(CurrentUserContext);
+  const isOwn = card.owner === userData._id;
   useEffect(() => {
     const handleEscape = (event) => {
       if (event.key === "Escape") {
@@ -37,20 +41,22 @@ export default function ItemModal({
           type="button"
           aria-label="Close Button"
         ></button>
-        <img src={card.link} alt={card.name} className="modal__image" />
+        <img src={card.imageUrl} alt={card.name} className="modal__image" />
         <div className="modal__preview-footer">
           <div className="modal__preview-footer_item-details">
             <h2 className="modal__preview-caption">{card.name}</h2>
             <p className="modal__preview-weather">Weather: {card.weather}</p>
           </div>
           <div className="modal__preview_btn-wrapper">
-            <button
-              type="button"
-              className="modal__preview-footer_delete-btn"
-              onClick={onDeleteClick}
-            >
-              Delete Item
-            </button>
+            {isOwn && (
+              <button
+                type="button"
+                className="modal__preview-footer_delete-btn"
+                onClick={onDeleteClick}
+              >
+                Delete Item
+              </button>
+            )}
           </div>
         </div>
       </div>

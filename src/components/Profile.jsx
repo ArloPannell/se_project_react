@@ -2,13 +2,20 @@ import SideBar from "./SideBar";
 import ClothesSection from "./ClothesSection";
 import "../blocks/profile.css";
 
-export default function Profile({ clothingItems, onCardClick, onAddClick }) {
+export default function Profile({
+  clothingItems,
+  onCardClick,
+  onCardLike,
+  onAddClick,
+  onLogoutClick,
+}) {
   return (
     <div className="profile">
-      <SideBar />
+      <SideBar onLogoutClick={onLogoutClick} />
       <ClothesSection
         clothingItems={clothingItems}
         onCardClick={onCardClick}
+        onCardLike={onCardLike}
         onAddClick={onAddClick}
       />
     </div>

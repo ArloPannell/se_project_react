@@ -4,9 +4,13 @@
   justify-content: center;
 }
 
-.itemCard__name {
+.itemCard__container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  padding: 2px 12px;
+
   font-size: 16px;
   line-height: 20px;
   font-weight: 700;
@@ -14,8 +18,31 @@
   line-height: 20px;
   position: absolute;
   top: 15px;
-  background-color: #fff;
   color: #00000099;
+}
+
+.itemCard__container_name {
+  margin: 0;
+  background-color: #fff;
+  height: 24px;
+  box-sizing: border-box;
+  padding: 2px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.itemCard__container_btn-like {
+  margin: 0;
+  width: 18px;
+  height: 15px;
+  border: 0;
+  background: url(../assets/imgState=Default.svg) center / contain no-repeat;
+  cursor: pointer;
+}
+
+.itemCard__container_btn-like_selected {
+  background-image: url(../assets/imgState=Liked.svg);
 }
 
 .itemCard__image {

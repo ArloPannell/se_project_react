@@ -1,20 +1,44 @@
 import useForm from "../hooks/useForm.js";
 import ModalWithForm from "./ModalWithForm";
+import { validate } from "../utils/auth.js";
+import { checkRes } from "../utils/functions.js";
 
 export default function AddItemModal({ closeActiveModal, onAddGarment }) {
-  const defaultValues = { name: "", link: "", weather: "" };
+  const defaultValues = { name: "", imageUrl: "", weather: "" };
   const { values, handleChange, handleReset } = useForm(defaultValues);
 
   const handleFormSubmit = (evt) => {
+    const token = localStorage.getItem("jwt");
+    console.log("token", token);
     evt.preventDefault();
-    onAddGarment(values);
-    handleReset(defaultValues);
+
+    if (!values.name || !values.imageUrl || !values.weather) {
+      console.error("All fields are required");
+      return;
+    }
+
+    validate(token)
+      .then((res) => {
+        const garmentPayload = {
+          name: values.name,
+          imageUrl: values.imageUrl,
+          weather: values.weather,
+        };
+        onAddGarment(token, garmentPayload);
+        handleReset(defaultValues);
+        closeActiveModal();
+        console.log("After Validate");
+      })
+      .catch((err) => {
+        console.error("Validation failed:", err);
+      });
   };
 
   return (
     <ModalWithForm
       closeActiveModal={closeActiveModal}
       buttonText="Add garment"
+      secondButtonText=""
       title="New garment"
       name="newgarment"
       handleFormSubmit={handleFormSubmit}
@@ -38,10 +62,10 @@ export default function AddItemModal({ closeActiveModal, onAddGarment }) {
       <input
         type="url"
         className="modal__input"
-        name="link"
+        name="imageUrl"
         id="imageURL"
         placeholder="Image URL"
-        value={values.link}
+        value={values.imageUrl}
         onChange={handleChange}
       />
 
