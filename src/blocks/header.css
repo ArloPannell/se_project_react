@@ -66,6 +66,10 @@
   line-height: 20px;
 }
 
+.header__btn-username:hover {
+  cursor: pointer;
+}
+
 .header__btn-signup {
   margin: 0;
   padding: 0 12px 10px 0;

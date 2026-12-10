@@ -10,7 +10,6 @@ export default function AddItemModal({ closeActiveModal, onAddGarment }) {
 
   const handleFormSubmit = (evt) => {
     const token = localStorage.getItem("jwt");
-    console.log("token", token);
     evt.preventDefault();
 
     if (!values.name || !values.imageUrl || !values.weather) {
@@ -28,7 +27,6 @@ export default function AddItemModal({ closeActiveModal, onAddGarment }) {
         onAddGarment(token, garmentPayload);
         handleReset(defaultValues);
         closeActiveModal();
-        console.log("After Validate");
       })
       .catch((err) => {
         console.error("Validation failed:", err);
