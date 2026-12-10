@@ -25,7 +25,7 @@ function getLocationFromIP() {
     .then((data) => {
       if (data.error || data.latitude == null || data.longitude == null) {
         return Promise.reject(
-          `IP location lookup failed: ${data.reason || "no coordinates"}`
+          `IP location lookup failed: ${data.reason || "no coordinates"}`,
         );
       }
       return { latitude: data.latitude, longitude: data.longitude };
@@ -51,7 +51,7 @@ function parseWeatherData(weatherData) {
   return parsedWeatherData;
 }
 
-function setHeaderWeather(parsedWeatherData) {
+function getHeaderWeather(parsedWeatherData) {
   const setDayNight =
     parsedWeatherData.currentTimestamp >= parsedWeatherData.sunriseTime &&
     parsedWeatherData.currentTimestamp <= parsedWeatherData.sunsetTime
@@ -63,7 +63,7 @@ function setHeaderWeather(parsedWeatherData) {
   return `${setDayNight}${setWeatherType}`;
 }
 
-function setWeatherType(temp) {
+function getWeatherType(temp) {
   if (temp >= 70) {
     return "hot";
   } else if (temp >= 60) {
@@ -75,8 +75,8 @@ function setWeatherType(temp) {
 
 function formatWeatherData(initData) {
   const formattedData = {};
-  formattedData.imgWeather = setHeaderWeather(initData);
-  formattedData.weatherType = setWeatherType(initData.temp);
+  formattedData.imgWeather = getHeaderWeather(initData);
+  formattedData.weatherType = getWeatherType(initData.temp);
   formattedData.weatherTemp = [
     Math.round(initData.temp),
     Math.round(((initData.temp - 32) * 5) / 9),

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import "../blocks/itemModal.css";
 import CurrentUserContext from "../contexts/CurrentUserContext.jsx";
 import { useContext } from "react";

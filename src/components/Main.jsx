@@ -3,7 +3,6 @@ import CurrentTemperatureUnitContext from "../contexts/CurrentTemperatureUnitCon
 import "../blocks/main.css";
 import ItemCard from "./ItemCard.jsx";
 import WeatherCard from "./WeatherCard.jsx";
-import CurrentUserContext from "../contexts/CurrentUserContext.jsx";
 
 export default function Main({
   weatherData,
@@ -12,7 +11,6 @@ export default function Main({
   clothingItems,
 }) {
   const { currentTemperatureUnit } = useContext(CurrentTemperatureUnitContext);
-  const { isLoggedIn } = useContext(CurrentUserContext);
 
   return (
     <main>

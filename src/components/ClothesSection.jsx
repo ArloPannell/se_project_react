@@ -9,7 +9,7 @@ export default function ClothesSection({
   onCardLike,
   onAddClick,
 }) {
-  const { isLoggedIn, userData } = useContext(CurrentUserContext);
+  const { userData } = useContext(CurrentUserContext);
   const userItems = clothingItems.filter((item) => item.owner === userData._id);
   return (
     <div className="clothesSection">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import "../blocks/deleteItemWarning.css";
 
 export default function DeleteItemWarning({

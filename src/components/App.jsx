@@ -18,11 +18,7 @@ import {
   removeCardLike,
   updateUserProfile,
 } from "../utils/api.js";
-import {
-  defaultClothingItems as itemDefaults,
-  ROUTES,
-  weatherDefaults,
-} from "../utils/constants.js";
+import { ROUTES, weatherDefaults } from "../utils/constants.js";
 import CurrentTemperatureUnitContext from "../contexts/CurrentTemperatureUnitContext.jsx";
 import Header from "./Header";
 import Main from "./Main";
@@ -74,9 +70,7 @@ function App() {
       .then((data) => {
         setClothingItems(data);
       })
-      .catch((err) =>
-        console.error("Failed to fetch clothing items: ", err),
-      );
+      .catch((err) => console.error("Failed to fetch clothing items: ", err));
   }, []);
 
   useEffect(() => {
@@ -109,8 +103,8 @@ function App() {
 
   // Errors are passed on to the caller (LoginModal / RegisterModal)
   // so the modal can stay open and show a message.
-  const handleLogin = (frmData) => {
-    return authorize(frmData).then((data) => {
+  const handleLogin = (formData) => {
+    return authorize(formData).then((data) => {
       if (!data.token) {
         return Promise.reject("No token received");
       }
@@ -175,7 +169,7 @@ function App() {
 
   const handleUpdateUser = (data) => {
     return updateUserProfile(data, token.getToken()).then((user) => {
-      setUserData(user);
+      setUserData((prev) => ({ ...prev, ...user }));
     });
   };
 

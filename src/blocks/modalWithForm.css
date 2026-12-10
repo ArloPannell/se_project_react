@@ -39,7 +39,6 @@
   font-size: 16px;
   line-height: 20px;
   font-weight: 700;
-  font-style: bold;
 }
 
 .modal__label {
@@ -47,7 +46,6 @@
   padding: 24px 0 8px 0;
   font-size: 16px;
   font-weight: 700;
-  font-style: bold;
   line-height: 20px;
   color: #000;
   display: block;
@@ -72,7 +70,6 @@
   font-size: 16px;
   line-height: 20px;
   font-weight: 700;
-  font-style: bold;
 }
 
 .modal__error {
@@ -94,7 +91,6 @@
   padding: 24px 0 12px 0;
   font-size: 16px;
   font-weight: 700;
-  font-style: bold;
   line-height: 20px;
 }
 
@@ -175,7 +171,6 @@
   color: #00000080;
   font-size: 16px;
   font-weight: 700;
-  font-style: bold;
   line-height: 20px;
 }
 
