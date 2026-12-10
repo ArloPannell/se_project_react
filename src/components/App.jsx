@@ -4,10 +4,12 @@ import "../blocks/app.css";
 import "../vendor/fonts.css";
 import "../vendor/normalize.css";
 import {
-  useAPI,
+  fetchWeather,
+  getLocationFromIP,
   parseWeatherData,
   formatWeatherData,
 } from "../utils/functions.js";
+import { weatherAPI } from "../utils/weather.js";
 import {
   getItems,
   postItem,
@@ -78,7 +80,12 @@ function App() {
   }, []);
 
   useEffect(() => {
-    useAPI()
+    getLocationFromIP()
+      .catch((err) => {
+        console.error("Could not get location from IP, using default: ", err);
+        return weatherAPI;
+      })
+      .then((coords) => fetchWeather(coords))
       .then((data) => {
         const initData = parseWeatherData(data);
         const finalData = formatWeatherData(initData);

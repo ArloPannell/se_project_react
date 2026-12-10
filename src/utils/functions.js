@@ -1,5 +1,5 @@
 import { wtwImages, weatherIDMap } from "./constants.js";
-import { weatherAPI } from "./weather.js";
+import { weatherAPI, ipLocationURL } from "./weather.js";
 
 function getDate() {
   const dateString = new Date().toLocaleString("default", {
@@ -19,8 +19,21 @@ function checkRes(res) {
   return res.ok ? res.json() : Promise.reject(`Error: ${res.status}`);
 }
 
-function useAPI() {
-  const fetchURL = `https://api.openweathermap.org/data/2.5/weather?lat=${weatherAPI.latitude}&lon=${weatherAPI.longitude}&units=imperial&appid=${weatherAPI.apiKey}`;
+function getLocationFromIP() {
+  return fetch(ipLocationURL)
+    .then(checkRes)
+    .then((data) => {
+      if (data.error || data.latitude == null || data.longitude == null) {
+        return Promise.reject(
+          `IP location lookup failed: ${data.reason || "no coordinates"}`
+        );
+      }
+      return { latitude: data.latitude, longitude: data.longitude };
+    });
+}
+
+function fetchWeather({ latitude, longitude } = weatherAPI) {
+  const fetchURL = `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=imperial&appid=${weatherAPI.apiKey}`;
   return fetch(fetchURL).then(checkRes);
 }
 
@@ -78,7 +91,8 @@ export {
   getDate,
   getImage,
   formatWeatherData,
-  useAPI,
+  fetchWeather,
+  getLocationFromIP,
   parseWeatherData,
   checkRes,
 };

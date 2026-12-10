@@ -1,3 +1,4 @@
+import { useState } from "react";
 import useForm from "../hooks/useForm.js";
 import ModalWithForm from "./ModalWithForm";
 import { useNavigate } from "react-router-dom";
@@ -11,6 +12,12 @@ export default function RegisterModal({
   const { values, errors, handleChange, handleReset, isValid } =
     useForm(defaultValues);
   const navigate = useNavigate();
+  const [registerError, setRegisterError] = useState("");
+
+  const handleInputChange = (evt) => {
+    setRegisterError("");
+    handleChange(evt);
+  };
 
   const handleFormSubmit = (evt) => {
     evt.preventDefault();
@@ -20,7 +27,14 @@ export default function RegisterModal({
         closeActiveModal();
         navigate("/");
       })
-      .catch(console.error);
+      .catch((err) => {
+        console.error("Registration failed: ", err);
+        if (err === "Error: 409") {
+          setRegisterError(
+            "Email already has an account.  Input new email or Log In"
+          );
+        }
+      });
   };
 
   const handleOptionalButton = (evt) => {
@@ -39,6 +53,7 @@ export default function RegisterModal({
       name="register"
       handleFormSubmit={handleFormSubmit}
       isValid={isValid}
+      formError={registerError}
       handleOptionalButton={handleOptionalButton}
     >
       <label htmlFor="email-input" className="modal__label">
@@ -53,7 +68,7 @@ export default function RegisterModal({
         required
         placeholder="Email"
         value={values.email}
-        onChange={handleChange}
+        onChange={handleInputChange}
       />
       <label htmlFor="password-input" className="modal__label">
         Password*
@@ -68,7 +83,7 @@ export default function RegisterModal({
         minLength="8"
         placeholder="Password"
         value={values.password}
-        onChange={handleChange}
+        onChange={handleInputChange}
       />
       <label htmlFor="name-input" className="modal__label">
         Name*
@@ -84,7 +99,7 @@ export default function RegisterModal({
         maxLength="30"
         placeholder="Name"
         value={values.name}
-        onChange={handleChange}
+        onChange={handleInputChange}
       />
       <label htmlFor="avatar-input" className="modal__label">
         Avatar URL*
@@ -98,7 +113,7 @@ export default function RegisterModal({
         required
         placeholder="Avatar URL"
         value={values.avatar}
-        onChange={handleChange}
+        onChange={handleInputChange}
       />
     </ModalWithForm>
   );
