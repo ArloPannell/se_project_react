@@ -1,6 +1,5 @@
 import useForm from "../hooks/useForm.js";
 import ModalWithForm from "./ModalWithForm";
-import { validate } from "../utils/auth.js";
 
 export default function AddItemModal({ closeActiveModal, onAddGarment }) {
   const defaultValues = { name: "", imageUrl: "", weather: "" };
@@ -16,18 +15,15 @@ export default function AddItemModal({ closeActiveModal, onAddGarment }) {
       return;
     }
 
-    validate(token)
-      .then((res) => {
-        const garmentPayload = {
-          name: values.name,
-          imageUrl: values.imageUrl,
-          weather: values.weather,
-        };
-        onAddGarment(token, garmentPayload);
-        handleReset(defaultValues);
-      })
+    const garmentPayload = {
+      name: values.name,
+      imageUrl: values.imageUrl,
+      weather: values.weather,
+    };
+    onAddGarment(token, garmentPayload)
+      .then(() => handleReset(defaultValues))
       .catch((err) => {
-        console.error("Validation failed:", err);
+        console.error("Add Garment failed:", err);
       });
   };
 

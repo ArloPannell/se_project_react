@@ -95,14 +95,12 @@ function App() {
     else if (location.pathname === ROUTES.signup) setActiveModal("signup");
   }, [location.pathname]);
 
-  const handleRegistration = (frmData) => {
-    return register(frmData).then(() =>
-      handleLogin({ email: frmData.email, password: frmData.password }),
+  const handleRegistration = (formData) => {
+    return register(formData).then(() =>
+      handleLogin({ email: formData.email, password: formData.password }),
     );
   };
 
-  // Errors are passed on to the caller (LoginModal / RegisterModal)
-  // so the modal can stay open and show a message.
   const handleLogin = (formData) => {
     return authorize(formData).then((data) => {
       if (!data.token) {
@@ -155,14 +153,10 @@ function App() {
   };
 
   const addGarment = (token, formData) => {
-    postItem(token, formData)
-      .then((garmentData) => {
-        setClothingItems([garmentData, ...clothingItems]);
-        closeActiveModal();
-      })
-      .catch((err) => {
-        console.error("Failed to post new garment: ", err);
-      });
+    return postItem(token, formData).then((garmentData) => {
+      setClothingItems([garmentData, ...clothingItems]);
+      closeActiveModal();
+    });
   };
 
   const handleEditProfileClick = () => setActiveModal("edit-profile");

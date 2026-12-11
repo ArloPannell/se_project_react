@@ -36,21 +36,21 @@ export default function Header({ handleAddGarment, weatherData }) {
       </p>
       <ToggleSwitch />
       <button
-        className={!isLoggedIn ? "header__btn-signup" : "header__btn-username"}
-        onClick={!isLoggedIn ? handleRegisterClick : handleUsernameClick}
+        className={
+          !isLoggedIn ? "header__btn-signup" : "header__btn-AddGarment"
+        }
+        onClick={!isLoggedIn ? handleRegisterClick : handleAddGarmetClick}
       >
-        {!isLoggedIn ? "Sign Up" : userName}
+        {!isLoggedIn ? "Sign Up" : "+ Add Clothes"}
       </button>
 
       <div className="header__container">
         <button
-          onClick={!isLoggedIn ? handleLoginClick : handleAddGarmetClick}
-          className={
-            !isLoggedIn ? "header__btn-login" : "header__btn-AddGarment"
-          }
+          onClick={!isLoggedIn ? handleLoginClick : handleUsernameClick}
+          className={!isLoggedIn ? "header__btn-login" : "header__btn-username"}
           type="button"
         >
-          {!isLoggedIn ? "Log In" : "+ Add Clothes"}
+          {!isLoggedIn ? "Log In" : userName}
         </button>
 
         {isLoggedIn &&
